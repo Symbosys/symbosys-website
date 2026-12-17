@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   cacheComponents: true,
   experimental: {
+    turbopackFileSystemCacheForDev: false,
     serverActions: {
       bodySizeLimit: "5mb",
     },

@@ -16,6 +16,7 @@ type Errors = Partial<Fields>;
 type Lead = {
   fields: Fields;
   change: (key: keyof Fields, value: string) => void;
+  openCallback: (interest?: string) => void;
   privacy: () => void;
   allowed: boolean;
   choose: (allow: boolean) => void;
@@ -27,16 +28,45 @@ type Lead = {
 
 const LeadContext = createContext<Lead | null>(null);
 
+// Navigation timing describes the original document, even after Next.js route changes.
+let firstLandingVisit = true;
+
+function isLandingReload() {
+  if (!firstLandingVisit) return false;
+  firstLandingVisit = false;
+  const [navigation] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+  return navigation?.type === "reload" && new URL(navigation.name).pathname === window.location.pathname;
+}
+
 export function LeadProvider({ children }: { children: ReactNode }) {
   const [fields, setFields] = useState(initial);
   const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [allowed, setAllowed] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
+  const callbackDialog = useRef<HTMLDialogElement>(null);
+  const privacyDialog = useRef<HTMLDialogElement>(null);
   const pending = useRef(false);
   const started = useRef(false);
   const requestId = useRef("");
+
+  useEffect(() => {
+    const dialog = callbackDialog.current;
+    if (!dialog) return;
+
+    const frame = requestAnimationFrame(() => {
+      if (!isLandingReload()) dialog.showModal();
+    });
+    function onPageShow(event: PageTransitionEvent) {
+      if (event.persisted) dialog?.showModal();
+    }
+    window.addEventListener("pageshow", onPageShow);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pageshow", onPageShow);
+      dialog.close();
+    };
+  }, []);
 
   useEffect(() => {
     function sync() {
@@ -52,7 +82,12 @@ export function LeadProvider({ children }: { children: ReactNode }) {
   function choose(allow: boolean) {
     setAllowed(allow);
     setMeasurement(allow);
-    dialog.current?.close();
+    privacyDialog.current?.close();
+  }
+
+  function openCallback(interest?: string) {
+    if (interest) change("interest", interest);
+    callbackDialog.current?.showModal();
   }
 
   function change(key: keyof Fields, value: string) {
@@ -97,10 +132,23 @@ export function LeadProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <LeadContext.Provider value={{ fields, errors, status, change, allowed, choose, busy, submit, privacy: () => dialog.current?.showModal() }}>
+    <LeadContext.Provider value={{ fields, errors, status, change, openCallback, allowed, choose, busy, submit, privacy: () => privacyDialog.current?.showModal() }}>
       {children}
-      <dialog className={s.privacy} ref={dialog} aria-labelledby="privacy-title">
-        <button type="button" className="float-right p-1" aria-label="Close" onClick={() => dialog.current?.close()}><X /></button>
+      <dialog
+        ref={callbackDialog}
+        className={s.callbackDialog}
+        aria-labelledby="popup-callback-title"
+        onClick={event => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <button type="button" className={s.closeCallback} aria-label="Close callback form" onClick={() => callbackDialog.current?.close()}>
+          <X size={22} />
+        </button>
+        <CallbackForm id="popup-callback" />
+      </dialog>
+      <dialog className={s.privacy} ref={privacyDialog} aria-labelledby="privacy-title">
+        <button type="button" className="float-right p-1" aria-label="Close" onClick={() => privacyDialog.current?.close()}><X /></button>
         <h2 id="privacy-title" className="text-2xl font-bold">Privacy & cookies</h2>
         <p>Symbosys uses your name, mobile number and selected interest to call you about your project. We save your request and campaign details such as source and campaign name in our enquiry system.</p>
         <p>With your permission, we use Google Analytics and configured Google Ads and Meta tags to measure visits and conversions. These tools may use cookies and advertising identifiers. We then also save ad click IDs with your request. We don’t send your form answers to these platforms.</p>
@@ -122,10 +170,9 @@ export function PrivacyLink() {
 export function RequestLink({ children, interest, className }: { children: ReactNode; interest?: string; className?: string }) {
   const lead = useContext(LeadContext)!;
   return (
-    <a className={className} href="#callback" onClick={() => {
-      if (interest) lead.change("interest", interest);
-      requestAnimationFrame(() => document.getElementById("callback-name")?.focus({ preventScroll: true }));
-    }}>{children}</a>
+    <button type="button" className={className} aria-haspopup="dialog" onClick={() => lead.openCallback(interest)}>
+      {children}
+    </button>
   );
 }
 
@@ -160,14 +207,14 @@ export function CallbackForm({ id }: { id: string }) {
       {saved ? (
         <div className={s.success} role="status">
           <Check size={36} />
-          <h2>{status === "saved" ? "Callback requested" : "We have your request"}</h2>
+          <h2 id={id + "-title"}>{status === "saved" ? "Callback requested" : "We have your request"}</h2>
           <p>Our team will call {fields.phone} to discuss your project.</p>
           <button type="button" className={s.secondary} onClick={() => change("interest", "")}>Discuss another service</button>
         </div>
       ) : (
         <form noValidate onSubmit={e => { e.preventDefault(); void lead.submit(e.currentTarget); }}>
           <div className={s.formIntro}>
-            <div><h2>Request a callback</h2><p>Tell us what you need. We’ll call you.</p></div>
+            <div><h2 id={id + "-title"}>Request a callback</h2><p>Tell us what you need. We’ll call you.</p></div>
             <span><Headset size={26} strokeWidth={1.8} /></span>
           </div>
           <input type="text" name="website" tabIndex={-1} autoComplete="off" hidden aria-hidden="true" />
