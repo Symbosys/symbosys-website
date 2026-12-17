@@ -594,10 +594,6 @@ export type JobUncheckedUpdateManyWithoutDepartmentNestedInput = {
   deleteMany?: Prisma.JobScalarWhereInput | Prisma.JobScalarWhereInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type EnumJobTypeFieldUpdateOperationsInput = {
   set?: $Enums.JobType
 }

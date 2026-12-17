@@ -38,7 +38,7 @@ export default async function EnquiesPage({ searchParams }: PageProps) {
             <div className="flex flex-col items-center justify-center h-full p-10 text-center">
                 <span className="material-symbols-outlined text-6xl text-red-500 mb-4">error</span>
                 <h1 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">Something went wrong</h1>
-                <p className="text-gray-600 dark:text-gray-400">{error.message}</p>
+                <p className="text-gray-600 dark:text-gray-400">{error}</p>
             </div>
         );
     }
@@ -72,6 +72,7 @@ export default async function EnquiesPage({ searchParams }: PageProps) {
                             <tr>
                                 <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Name</th>
                                 <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Contact</th>
+                                <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Enquiry / Campaign</th>
                                 <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
                                 <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Date</th>
                                 <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase tracking-wider text-right">Actions</th>
@@ -80,7 +81,7 @@ export default async function EnquiesPage({ searchParams }: PageProps) {
                         <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
                             {data.length === 0 ? (
                                 <tr>
-                                    <td colSpan={5} className="px-6 py-12 text-center text-gray-500 dark:text-gray-400">
+                                    <td colSpan={6} className="px-6 py-12 text-center text-gray-500 dark:text-gray-400">
                                         <div className="flex flex-col items-center gap-3">
                                             <span className="material-symbols-outlined text-4xl text-gray-300">inbox</span>
                                             <p>No enquiries found matching your criteria.</p>
@@ -100,9 +101,15 @@ export default async function EnquiesPage({ searchParams }: PageProps) {
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap">
                                             <div className="flex flex-col text-sm">
-                                                <span className="text-text-main dark:text-white line-clamp-1">{enquiry.email}</span>
-                                                <span className="text-xs text-text-muted dark:text-gray-400">{enquiry.phone}</span>
+                                                {enquiry.email && <span className="text-text-main dark:text-white line-clamp-1">{enquiry.email}</span>}
+                                                <a className="text-sm hover:underline" href={`tel:${enquiry.phone}`}>{enquiry.phone}</a>
                                             </div>
+                                        </td>
+                                        <td className="px-6 py-4 text-sm min-w-52 max-w-72 wrap-break-word">
+                                            <strong>{enquiry.kind === "CALLBACK" ? "Callback" : "Contact"}</strong> · {enquiry.subject}
+                                            {enquiry.kind === "CALLBACK" && (
+                                                <p className="text-xs text-text-muted mt-1">{[enquiry.utmSource || "Unattributed", enquiry.utmCampaign].filter(Boolean).join(" / ")}</p>
+                                            )}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap">
                                             <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${enquiry.isRead

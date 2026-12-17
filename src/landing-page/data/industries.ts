@@ -1,0 +1,23 @@
+// Each recommendation points to a product in the catalogue.
+export const industries = [
+  ["Schools", "school-management-software", "Record attendance once and share updates with parents. The accounts team can follow up on fees from the same student record."],
+  ["Healthcare", "hospital-management-software", "Turn a booking into a patient visit, then pass the visit details to billing without retyping them."],
+  ["Retail & fashion", "inventory-management-software", "See which sizes are selling at each store and transfer stock before placing another order."],
+  ["Restaurants", "restaurant-management-software", "Send table orders to the kitchen, track ingredients and settle the bill from one order record."],
+  ["Construction", "construction-management-software", "Compare site progress and material purchases with the original project budget."],
+  ["Transport", "transport-management-software", "Assign deliveries to vehicles and keep dispatch teams informed about route progress."],
+  ["Hotels", "hotel-management-software", "Keep availability up to date from the first reservation through checkout and room cleaning."],
+  ["Colleges & universities", "college-management-software", "Coordinate admissions, class schedules and examination results across departments."],
+  ["Banking & finance", "finance-app-development", "Help customers check balances, review transactions and track spending on their phones."],
+  ["Agriculture", "custom-erp-management-software", "Connect purchasing, warehouse stock and supplier payments across collection centres."],
+  ["Travel & tourism", "business-website", "Show itineraries, collect travel dates and route quote requests to your booking team."],
+  ["Automotive", "business-app-development", "Let customers request a service appointment and receive updates as the workshop finishes each step."],
+  ["Food & spices", "e-commerce", "Sell different pack sizes online and reconcile orders with available stock."],
+  ["Beverages", "inventory-management-software", "Monitor dispatches and reorder levels across distributors and warehouses."],
+  ["Hospitality", "business-website", "Showcase venues, capture event enquiries and coordinate follow-up calls."],
+  ["Jewellery", "e-commerce", "Show collections and product variations, then let buyers enquire or check out online."],
+  ["Solar energy", "custom-erp-management-software", "Move a site survey through quotation, equipment allocation and installation."],
+  ["IT services", "custom-erp-management-software", "Connect staffing and project milestones to billing and management reports."],
+  ["Gaming", "gaming-app-development", "Give players a profile, a way to track achievements and a leaderboard."],
+  ["Astrology", "business-app-development", "Let clients choose a consultation slot, pay and receive appointment reminders."],
+] as const;

@@ -38,7 +38,7 @@ export function EnquiryActions({ enquiryId, enquiryName, isRead }: EnquiryAction
     const [isDetailsOpen, setIsDetailsOpen] = useState(false);
     const [isDeleting, setIsDeleting] = useState(false);
     const [isLoadingDetails, setIsLoadingDetails] = useState(false);
-    const [enquiryDetails, setEnquiryDetails] = useState<any>(null);
+    const [enquiryDetails, setEnquiryDetails] = useState<Awaited<ReturnType<typeof getEnquiryById>>["data"]>(undefined);
     const [currentIsRead, setCurrentIsRead] = useState(isRead);
     const [showDeleteDialog, setShowDeleteDialog] = useState(false);
 
@@ -81,7 +81,7 @@ export function EnquiryActions({ enquiryId, enquiryName, isRead }: EnquiryAction
                 toast.error("Failed to load enquiry details");
                 setIsDetailsOpen(false);
             }
-        } catch (error) {
+        } catch {
             toast.error("An error occurred");
             setIsDetailsOpen(false);
         } finally {
@@ -99,7 +99,7 @@ export function EnquiryActions({ enquiryId, enquiryName, isRead }: EnquiryAction
             } else {
                 toast.error(result.error || "Failed to delete enquiry");
             }
-        } catch (error) {
+        } catch {
             toast.error("An error occurred");
         } finally {
             setIsDeleting(false);
@@ -237,14 +237,14 @@ export function EnquiryActions({ enquiryId, enquiryName, isRead }: EnquiryAction
                                                     </div>
                                                     <div className="min-w-0 text-left">
                                                         <p className="text-lg font-bold text-gray-900 dark:text-white truncate">{enquiryDetails.name}</p>
-                                                        <p className="text-xs text-brand font-bold uppercase tracking-wider">Global Customer</p>
+                                                        <p className="text-xs text-brand font-bold uppercase tracking-wider">{enquiryDetails.kind === "CALLBACK" ? "Callback request" : "Contact enquiry"}</p>
                                                     </div>
                                                 </div>
                                                 <div className="grid grid-cols-1 gap-2 pt-4 border-t border-gray-200/60 dark:border-gray-800/60">
-                                                    <a href={`mailto:${enquiryDetails.email}`} className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300 hover:text-brand transition-colors">
+                                                    {enquiryDetails.email && <a href={`mailto:${enquiryDetails.email}`} className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300 hover:text-brand transition-colors">
                                                         <Mail className="size-4 opacity-70" />
                                                         <span className="font-medium break-all">{enquiryDetails.email}</span>
-                                                    </a>
+                                                    </a>}
                                                     <a href={`tel:${enquiryDetails.phone}`} className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300 hover:text-brand transition-colors">
                                                         <Phone className="size-4 opacity-70" />
                                                         <span className="font-medium">{enquiryDetails.phone}</span>
@@ -253,7 +253,16 @@ export function EnquiryActions({ enquiryId, enquiryName, isRead }: EnquiryAction
                                             </div>
                                         </div>
 
-                                        {/* Subject & Message Section */}
+                                        {enquiryDetails.kind === "CALLBACK" && (
+                                            <div className="text-sm text-left wrap-break-word">
+                                                <h3 className="font-semibold mb-2">Campaign attribution</h3>
+                                                <p>Source · {enquiryDetails.utmSource || "Unattributed"}</p>
+                                                <p>Campaign · {enquiryDetails.utmCampaign || "—"}</p>
+                                                {enquiryDetails.utmMedium && <p>Medium · {enquiryDetails.utmMedium}</p>}
+                                                {enquiryDetails.utmContent && <p>Content · {enquiryDetails.utmContent}</p>}
+                                                {enquiryDetails.utmTerm && <p>Term · {enquiryDetails.utmTerm}</p>}
+                                            </div>
+                                        )}
                                         <div className="space-y-6">
                                             <div className="space-y-3">
                                                 <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 text-left">Subject</h3>

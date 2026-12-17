@@ -32,14 +32,25 @@ enum Role {
 model Enquiry {
   id      Int     @id @default(autoincrement())
   name    String
-  email   String
+  email   String?
   phone   String
   subject String
   message String  @db.VarChar(500)
   isRead  Boolean @default(false)
+  kind        String  @default("CONTACT")
+  requestId   String? @unique @db.Uuid
+  utmSource   String? @db.VarChar(120)
+  utmMedium   String? @db.VarChar(120)
+  utmCampaign String? @db.VarChar(120)
+  utmContent  String? @db.VarChar(120)
+  utmTerm     String? @db.VarChar(120)
+  gclid       String? @db.VarChar(256)
+  fbclid      String? @db.VarChar(256)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([phone, createdAt])
 }
 
 model Team {

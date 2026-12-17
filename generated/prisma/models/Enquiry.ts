@@ -42,6 +42,15 @@ export type EnquiryMinAggregateOutputType = {
   subject: string | null
   message: string | null
   isRead: boolean | null
+  kind: string | null
+  requestId: string | null
+  utmSource: string | null
+  utmMedium: string | null
+  utmCampaign: string | null
+  utmContent: string | null
+  utmTerm: string | null
+  gclid: string | null
+  fbclid: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -54,6 +63,15 @@ export type EnquiryMaxAggregateOutputType = {
   subject: string | null
   message: string | null
   isRead: boolean | null
+  kind: string | null
+  requestId: string | null
+  utmSource: string | null
+  utmMedium: string | null
+  utmCampaign: string | null
+  utmContent: string | null
+  utmTerm: string | null
+  gclid: string | null
+  fbclid: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -66,6 +84,15 @@ export type EnquiryCountAggregateOutputType = {
   subject: number
   message: number
   isRead: number
+  kind: number
+  requestId: number
+  utmSource: number
+  utmMedium: number
+  utmCampaign: number
+  utmContent: number
+  utmTerm: number
+  gclid: number
+  fbclid: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -88,6 +115,15 @@ export type EnquiryMinAggregateInputType = {
   subject?: true
   message?: true
   isRead?: true
+  kind?: true
+  requestId?: true
+  utmSource?: true
+  utmMedium?: true
+  utmCampaign?: true
+  utmContent?: true
+  utmTerm?: true
+  gclid?: true
+  fbclid?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -100,6 +136,15 @@ export type EnquiryMaxAggregateInputType = {
   subject?: true
   message?: true
   isRead?: true
+  kind?: true
+  requestId?: true
+  utmSource?: true
+  utmMedium?: true
+  utmCampaign?: true
+  utmContent?: true
+  utmTerm?: true
+  gclid?: true
+  fbclid?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -112,6 +157,15 @@ export type EnquiryCountAggregateInputType = {
   subject?: true
   message?: true
   isRead?: true
+  kind?: true
+  requestId?: true
+  utmSource?: true
+  utmMedium?: true
+  utmCampaign?: true
+  utmContent?: true
+  utmTerm?: true
+  gclid?: true
+  fbclid?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -206,11 +260,20 @@ export type EnquiryGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type EnquiryGroupByOutputType = {
   id: number
   name: string
-  email: string
+  email: string | null
   phone: string
   subject: string
   message: string
   isRead: boolean
+  kind: string
+  requestId: string | null
+  utmSource: string | null
+  utmMedium: string | null
+  utmCampaign: string | null
+  utmContent: string | null
+  utmTerm: string | null
+  gclid: string | null
+  fbclid: string | null
   createdAt: Date
   updatedAt: Date
   _count: EnquiryCountAggregateOutputType | null
@@ -241,11 +304,20 @@ export type EnquiryWhereInput = {
   NOT?: Prisma.EnquiryWhereInput | Prisma.EnquiryWhereInput[]
   id?: Prisma.IntFilter<"Enquiry"> | number
   name?: Prisma.StringFilter<"Enquiry"> | string
-  email?: Prisma.StringFilter<"Enquiry"> | string
+  email?: Prisma.StringNullableFilter<"Enquiry"> | string | null
   phone?: Prisma.StringFilter<"Enquiry"> | string
   subject?: Prisma.StringFilter<"Enquiry"> | string
   message?: Prisma.StringFilter<"Enquiry"> | string
   isRead?: Prisma.BoolFilter<"Enquiry"> | boolean
+  kind?: Prisma.StringFilter<"Enquiry"> | string
+  requestId?: Prisma.UuidNullableFilter<"Enquiry"> | string | null
+  utmSource?: Prisma.StringNullableFilter<"Enquiry"> | string | null
+  utmMedium?: Prisma.StringNullableFilter<"Enquiry"> | string | null
+  utmCampaign?: Prisma.StringNullableFilter<"Enquiry"> | string | null
+  utmContent?: Prisma.StringNullableFilter<"Enquiry"> | string | null
+  utmTerm?: Prisma.StringNullableFilter<"Enquiry"> | string | null
+  gclid?: Prisma.StringNullableFilter<"Enquiry"> | string | null
+  fbclid?: Prisma.StringNullableFilter<"Enquiry"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Enquiry"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Enquiry"> | Date | string
 }
@@ -253,38 +325,65 @@ export type EnquiryWhereInput = {
 export type EnquiryOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  email?: Prisma.SortOrder
+  email?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   message?: Prisma.SortOrder
   isRead?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  requestId?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmSource?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmMedium?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmCampaign?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmContent?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmTerm?: Prisma.SortOrderInput | Prisma.SortOrder
+  gclid?: Prisma.SortOrderInput | Prisma.SortOrder
+  fbclid?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type EnquiryWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  requestId?: string
   AND?: Prisma.EnquiryWhereInput | Prisma.EnquiryWhereInput[]
   OR?: Prisma.EnquiryWhereInput[]
   NOT?: Prisma.EnquiryWhereInput | Prisma.EnquiryWhereInput[]
   name?: Prisma.StringFilter<"Enquiry"> | string
-  email?: Prisma.StringFilter<"Enquiry"> | string
+  email?: Prisma.StringNullableFilter<"Enquiry"> | string | null
   phone?: Prisma.StringFilter<"Enquiry"> | string
   subject?: Prisma.StringFilter<"Enquiry"> | string
   message?: Prisma.StringFilter<"Enquiry"> | string
   isRead?: Prisma.BoolFilter<"Enquiry"> | boolean
+  kind?: Prisma.StringFilter<"Enquiry"> | string
+  utmSource?: Prisma.StringNullableFilter<"Enquiry"> | string | null
+  utmMedium?: Prisma.StringNullableFilter<"Enquiry"> | string | null
+  utmCampaign?: Prisma.StringNullableFilter<"Enquiry"> | string | null
+  utmContent?: Prisma.StringNullableFilter<"Enquiry"> | string | null
+  utmTerm?: Prisma.StringNullableFilter<"Enquiry"> | string | null
+  gclid?: Prisma.StringNullableFilter<"Enquiry"> | string | null
+  fbclid?: Prisma.StringNullableFilter<"Enquiry"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Enquiry"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Enquiry"> | Date | string
-}, "id">
+}, "id" | "requestId">
 
 export type EnquiryOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  email?: Prisma.SortOrder
+  email?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   message?: Prisma.SortOrder
   isRead?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  requestId?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmSource?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmMedium?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmCampaign?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmContent?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmTerm?: Prisma.SortOrderInput | Prisma.SortOrder
+  gclid?: Prisma.SortOrderInput | Prisma.SortOrder
+  fbclid?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.EnquiryCountOrderByAggregateInput
@@ -300,22 +399,40 @@ export type EnquiryScalarWhereWithAggregatesInput = {
   NOT?: Prisma.EnquiryScalarWhereWithAggregatesInput | Prisma.EnquiryScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Enquiry"> | number
   name?: Prisma.StringWithAggregatesFilter<"Enquiry"> | string
-  email?: Prisma.StringWithAggregatesFilter<"Enquiry"> | string
+  email?: Prisma.StringNullableWithAggregatesFilter<"Enquiry"> | string | null
   phone?: Prisma.StringWithAggregatesFilter<"Enquiry"> | string
   subject?: Prisma.StringWithAggregatesFilter<"Enquiry"> | string
   message?: Prisma.StringWithAggregatesFilter<"Enquiry"> | string
   isRead?: Prisma.BoolWithAggregatesFilter<"Enquiry"> | boolean
+  kind?: Prisma.StringWithAggregatesFilter<"Enquiry"> | string
+  requestId?: Prisma.UuidNullableWithAggregatesFilter<"Enquiry"> | string | null
+  utmSource?: Prisma.StringNullableWithAggregatesFilter<"Enquiry"> | string | null
+  utmMedium?: Prisma.StringNullableWithAggregatesFilter<"Enquiry"> | string | null
+  utmCampaign?: Prisma.StringNullableWithAggregatesFilter<"Enquiry"> | string | null
+  utmContent?: Prisma.StringNullableWithAggregatesFilter<"Enquiry"> | string | null
+  utmTerm?: Prisma.StringNullableWithAggregatesFilter<"Enquiry"> | string | null
+  gclid?: Prisma.StringNullableWithAggregatesFilter<"Enquiry"> | string | null
+  fbclid?: Prisma.StringNullableWithAggregatesFilter<"Enquiry"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Enquiry"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Enquiry"> | Date | string
 }
 
 export type EnquiryCreateInput = {
   name: string
-  email: string
+  email?: string | null
   phone: string
   subject: string
   message: string
   isRead?: boolean
+  kind?: string
+  requestId?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
+  utmContent?: string | null
+  utmTerm?: string | null
+  gclid?: string | null
+  fbclid?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -323,22 +440,40 @@ export type EnquiryCreateInput = {
 export type EnquiryUncheckedCreateInput = {
   id?: number
   name: string
-  email: string
+  email?: string | null
   phone: string
   subject: string
   message: string
   isRead?: boolean
+  kind?: string
+  requestId?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
+  utmContent?: string | null
+  utmTerm?: string | null
+  gclid?: string | null
+  fbclid?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type EnquiryUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
   isRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmTerm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gclid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fbclid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -346,11 +481,20 @@ export type EnquiryUpdateInput = {
 export type EnquiryUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
   isRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmTerm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gclid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fbclid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -358,22 +502,40 @@ export type EnquiryUncheckedUpdateInput = {
 export type EnquiryCreateManyInput = {
   id?: number
   name: string
-  email: string
+  email?: string | null
   phone: string
   subject: string
   message: string
   isRead?: boolean
+  kind?: string
+  requestId?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
+  utmContent?: string | null
+  utmTerm?: string | null
+  gclid?: string | null
+  fbclid?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type EnquiryUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
   isRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmTerm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gclid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fbclid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -381,11 +543,20 @@ export type EnquiryUpdateManyMutationInput = {
 export type EnquiryUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
   isRead?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmContent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmTerm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gclid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fbclid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -398,6 +569,15 @@ export type EnquiryCountOrderByAggregateInput = {
   subject?: Prisma.SortOrder
   message?: Prisma.SortOrder
   isRead?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  requestId?: Prisma.SortOrder
+  utmSource?: Prisma.SortOrder
+  utmMedium?: Prisma.SortOrder
+  utmCampaign?: Prisma.SortOrder
+  utmContent?: Prisma.SortOrder
+  utmTerm?: Prisma.SortOrder
+  gclid?: Prisma.SortOrder
+  fbclid?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -414,6 +594,15 @@ export type EnquiryMaxOrderByAggregateInput = {
   subject?: Prisma.SortOrder
   message?: Prisma.SortOrder
   isRead?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  requestId?: Prisma.SortOrder
+  utmSource?: Prisma.SortOrder
+  utmMedium?: Prisma.SortOrder
+  utmCampaign?: Prisma.SortOrder
+  utmContent?: Prisma.SortOrder
+  utmTerm?: Prisma.SortOrder
+  gclid?: Prisma.SortOrder
+  fbclid?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -426,12 +615,25 @@ export type EnquiryMinOrderByAggregateInput = {
   subject?: Prisma.SortOrder
   message?: Prisma.SortOrder
   isRead?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  requestId?: Prisma.SortOrder
+  utmSource?: Prisma.SortOrder
+  utmMedium?: Prisma.SortOrder
+  utmCampaign?: Prisma.SortOrder
+  utmContent?: Prisma.SortOrder
+  utmTerm?: Prisma.SortOrder
+  gclid?: Prisma.SortOrder
+  fbclid?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type EnquirySumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type BoolFieldUpdateOperationsInput = {
@@ -448,6 +650,15 @@ export type EnquirySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   subject?: boolean
   message?: boolean
   isRead?: boolean
+  kind?: boolean
+  requestId?: boolean
+  utmSource?: boolean
+  utmMedium?: boolean
+  utmCampaign?: boolean
+  utmContent?: boolean
+  utmTerm?: boolean
+  gclid?: boolean
+  fbclid?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["enquiry"]>
@@ -460,6 +671,15 @@ export type EnquirySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   subject?: boolean
   message?: boolean
   isRead?: boolean
+  kind?: boolean
+  requestId?: boolean
+  utmSource?: boolean
+  utmMedium?: boolean
+  utmCampaign?: boolean
+  utmContent?: boolean
+  utmTerm?: boolean
+  gclid?: boolean
+  fbclid?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["enquiry"]>
@@ -472,6 +692,15 @@ export type EnquirySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   subject?: boolean
   message?: boolean
   isRead?: boolean
+  kind?: boolean
+  requestId?: boolean
+  utmSource?: boolean
+  utmMedium?: boolean
+  utmCampaign?: boolean
+  utmContent?: boolean
+  utmTerm?: boolean
+  gclid?: boolean
+  fbclid?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["enquiry"]>
@@ -484,11 +713,20 @@ export type EnquirySelectScalar = {
   subject?: boolean
   message?: boolean
   isRead?: boolean
+  kind?: boolean
+  requestId?: boolean
+  utmSource?: boolean
+  utmMedium?: boolean
+  utmCampaign?: boolean
+  utmContent?: boolean
+  utmTerm?: boolean
+  gclid?: boolean
+  fbclid?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type EnquiryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "subject" | "message" | "isRead" | "createdAt" | "updatedAt", ExtArgs["result"]["enquiry"]>
+export type EnquiryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "subject" | "message" | "isRead" | "kind" | "requestId" | "utmSource" | "utmMedium" | "utmCampaign" | "utmContent" | "utmTerm" | "gclid" | "fbclid" | "createdAt" | "updatedAt", ExtArgs["result"]["enquiry"]>
 
 export type $EnquiryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Enquiry"
@@ -496,11 +734,20 @@ export type $EnquiryPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
-    email: string
+    email: string | null
     phone: string
     subject: string
     message: string
     isRead: boolean
+    kind: string
+    requestId: string | null
+    utmSource: string | null
+    utmMedium: string | null
+    utmCampaign: string | null
+    utmContent: string | null
+    utmTerm: string | null
+    gclid: string | null
+    fbclid: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["enquiry"]>
@@ -933,6 +1180,15 @@ export interface EnquiryFieldRefs {
   readonly subject: Prisma.FieldRef<"Enquiry", 'String'>
   readonly message: Prisma.FieldRef<"Enquiry", 'String'>
   readonly isRead: Prisma.FieldRef<"Enquiry", 'Boolean'>
+  readonly kind: Prisma.FieldRef<"Enquiry", 'String'>
+  readonly requestId: Prisma.FieldRef<"Enquiry", 'String'>
+  readonly utmSource: Prisma.FieldRef<"Enquiry", 'String'>
+  readonly utmMedium: Prisma.FieldRef<"Enquiry", 'String'>
+  readonly utmCampaign: Prisma.FieldRef<"Enquiry", 'String'>
+  readonly utmContent: Prisma.FieldRef<"Enquiry", 'String'>
+  readonly utmTerm: Prisma.FieldRef<"Enquiry", 'String'>
+  readonly gclid: Prisma.FieldRef<"Enquiry", 'String'>
+  readonly fbclid: Prisma.FieldRef<"Enquiry", 'String'>
   readonly createdAt: Prisma.FieldRef<"Enquiry", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Enquiry", 'DateTime'>
 }
